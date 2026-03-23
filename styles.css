@@ -1,0 +1,312 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #000;
+    font-family: "Henny Penny", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+#game-container {
+    position: relative;
+    width: 1400px;
+    height: 700px;
+    margin: 0 auto;
+    background-image: url('https://firebasestorage.googleapis.com/v0/b/logs-3a55f.appspot.com/o/fondo.png?alt=media&token=d9f1aeea-0c05-4b35-945c-634deb8bceed');
+    overflow: hidden;
+}
+#player {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: 10;
+}
+.bubble {
+    position: absolute;
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    pointer-events: none;
+}
+.obstacle {
+    position: absolute;
+    background-image: url('https://firebasestorage.googleapis.com/v0/b/logs-3a55f.appspot.com/o/erizos.png?alt=media&token=06f2e5f7-6a32-4100-8cf1-a91e92877aa3');
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 60px;
+    height: 60px;
+}
+.reward {
+    position: absolute;
+    background-image: url('https://firebasestorage.googleapis.com/v0/b/logs-3a55f.appspot.com/o/orbeee-removebg-preview.png?alt=media&token=6f6b8406-3df1-4f06-a9cf-cfe61cda7f98');
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 90px;
+    height: 90px;
+}
+.arrow {
+    position: absolute;
+    background-image: url('https://firebasestorage.googleapis.com/v0/b/logs-3a55f.appspot.com/o/tridente-removebg-preview.png?alt=media&token=297a94cb-ce27-4b17-b5c0-c25d35a72f60');
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 70px;
+    height: 70px;    
+}
+.powerup-health {
+    position: absolute;
+    background-image: url('https://firebasestorage.googleapis.com/v0/b/logs-3a55f.appspot.com/o/cora-removebg-preview.png?alt=media&token=a38a45b6-7362-47f0-9e70-dbcdab8062ba');
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 60px;
+    height: 60px;
+}
+.powerup-arrows {
+    position: absolute;
+    background-image: url('https://firebasestorage.googleapis.com/v0/b/logs-3a55f.appspot.com/o/tridente-removebg-preview.png?alt=media&token=297a94cb-ce27-4b17-b5c0-c25d35a72f60');
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 60px;
+    height: 60px;
+}
+.seaweed {
+    position: absolute;
+    bottom: 0;
+    width: 15px;
+    background-color: green;
+    border-radius: 5px 5px 0 0;
+}
+.rock {
+    position: absolute;
+    bottom: 0;
+    background-color: #666;
+    border-radius: 10px 10px 0 0;
+}
+#hud {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: white;
+    font-size: 18px;
+    z-index: 100;
+}
+
+#timer {
+    margin-top: 5px;
+    font-size: 16px;
+    color: white;
+}
+
+#player-name-display {
+    margin-top: 5px;
+    font-size: 16px;
+    color: #ffcc00;
+    text-shadow: 1px 1px 2px black;
+}
+
+#game-over {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    z-index: 200;
+}
+#restart-btn, #back-to-menu-btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+}
+#back-to-menu-btn {
+    background-color: #ff9800;
+    margin-top: 10px;
+}
+#start-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    z-index: 200;
+}
+#start-btn, #character-select-btn {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+}
+#character-select-btn {
+    background-color: #2196F3;
+}
+.controls {
+    margin-top: 20px;
+    font-size: 16px;
+    text-align: center;
+}
+#pause-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    z-index: 300;
+}
+
+#resume-btn, #quit-btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+#quit-btn {
+    background-color: #f44336;
+    margin-top: 10px;
+}
+
+/* Estilos para la pantalla de selección de personajes */
+#character-select-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    color: white;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    z-index: 400;
+}
+
+.character-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 30px 0;
+}
+
+.character-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.character-option:hover {
+    transform: scale(1.1);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.character-option.selected {
+    background-color: rgba(76, 175, 80, 0.3);
+    border: 2px solid #4CAF50;
+}
+
+.character-preview {
+    width: 120px;
+    height: 120px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin-bottom: 10px;
+}
+
+.character-1 {
+    background-image: url('https://firebasestorage.googleapis.com/v0/b/logs-3a55f.appspot.com/o/Buceador_tridente_ampliado.png?alt=media&token=a37859c7-d33c-4abd-a6fb-8bc4912693ca');
+}
+
+.character-2 {
+    background-image: url('https://firebasestorage.googleapis.com/v0/b/logs-3a55f.appspot.com/o/buzo-2.png?alt=media&token=58fe557e-d449-4aee-860b-cafc81bf6b3f');
+}
+
+.character-3 {
+    background-image: url('https://firebasestorage.googleapis.com/v0/b/logs-3a55f.appspot.com/o/buzo-3.png?alt=media&token=574fc76d-8f56-457c-a1fb-d5c7d4ccdbd0');
+}
+
+.character-4 {
+    background-image: url('https://firebasestorage.googleapis.com/v0/b/logs-3a55f.appspot.com/o/buzo-4-removebg-preview.png?alt=media&token=ba68748e-b258-41d7-9146-f2371717b0dc');
+}
+
+.name-input-container {
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.name-input-container label {
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+#player-name {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: none;
+    width: 250px;
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+.character-select-buttons {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+#confirm-character-btn, #back-btn {
+    padding: 10px 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+}
+
+#confirm-character-btn {
+    background-color: #4CAF50;
+}
+
+#back-btn {
+    background-color: #f44336;
+}
